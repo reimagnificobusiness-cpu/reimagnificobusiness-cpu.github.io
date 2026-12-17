@@ -1,0 +1,24 @@
+# Blog project
+
+A personal blog built with Astro and Markdown. Topics: reviews of movies, series and games, book recommendations, and updates on books I am writing.
+
+## Commands
+- `npm install` once, then `npm run dev` to preview at http://localhost:4321
+- `npm run build` must pass before any commit that touches code or config
+
+## Writing a post
+- Create `src/content/blog/<kebab-case-slug>.md`; the filename becomes the URL.
+- Required frontmatter: `title`, `description` (one sentence), `date` (YYYY-MM-DD), `category`.
+- `category` is one of: movies, series, games, books, writing. Categories live in `src/site.ts`.
+- Optional: `rating` (0 to 10, reviews only) and `draft: true` (hidden from production).
+- Reviews: spoiler-free opening, then "What worked", "What did not", "Verdict".
+- Writing updates: category `writing`, mention word count or milestone when I give one.
+- Voice: first person, conversational, plain. Do not invent opinions, ratings or plot details. Ask me, or use only my notes.
+
+## Git rules
+- Make small, focused commits using conventional commits: `feat:` new post or feature, `fix:`, `docs:`, `chore:`.
+- Example: `feat: add review of <title>`.
+- Commit locally only. Never run `git push`. I will review `git log` and push myself.
+- Work on `main` for posts. Use a branch (`feat/<name>`) for design or code changes.
+- Never commit `.env`, `node_modules`, `dist`, or `.astro`.
+- Never set `draft: false` on a post unless I say it is ready to publish.

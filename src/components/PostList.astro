@@ -1,0 +1,20 @@
+---
+import { CATEGORIES } from '../site';
+import { formatDate } from '../lib/posts';
+const { posts } = Astro.props;
+---
+{posts.length === 0 && <p class="muted">No posts here yet.</p>}
+<ul class="posts">
+  {posts.map((p) => (
+    <li class="post-row">
+      <time datetime={p.data.date.toISOString()}>{formatDate(p.data.date)}</time>
+      <div>
+        <h3><a class="title" href={`/blog/${p.id}/`}>{p.data.title}</a></h3>
+        <a class="cat" style={`--dot:${CATEGORIES[p.data.category].color}`} href={`/category/${p.data.category}/`}>
+          {CATEGORIES[p.data.category].label}
+        </a>
+        {p.data.draft && <span class="muted"> (draft)</span>}
+      </div>
+    </li>
+  ))}
+</ul>
