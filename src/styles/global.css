@@ -15,14 +15,19 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 h1, h2, h3 { font-family: var(--head); letter-spacing: -.02em; line-height: 1.2; }
 h1 { font-size: 2.2rem; margin: 2rem 0 .5rem; }
 .muted, .meta, time { color: var(--muted); }
-header.site { padding: 3rem 0 1.5rem; }
+/* --px is one title pixel, --lpx one lotus pixel. Whole (or half, on high-density phones) screen pixels keep them crisp. */
+header.site { --px: 5px; --lpx: 2px; padding: 3rem 0 1.5rem; }
+@media (max-width: 30rem) { header.site { --px: 4px; --lpx: 1.5px; } }
 .site-title { display: inline-block; font: 700 clamp(2.6rem, 7vw, 4.5rem)/1 var(--head); color: var(--ink); text-decoration: none; }
-/* Pixel title. --px is one letter pixel, --lpx one lotus pixel; whole screen pixels keep both crisp.
+/* Pixel title.
    Letters are 9 rows tall with the baseline 2 rows up; the lotus sits on that baseline. */
-.pixel-title { --px: 5px; --lpx: 3px; display: flex; align-items: flex-end; gap: calc(var(--px) * 2); }
+.pixel-title { display: flex; align-items: flex-end; gap: calc(var(--px) * 2); }
 .pixel-letters { display: block; height: calc(var(--px) * 9); width: auto; }
 .pixel-lotus { display: block; height: calc(var(--lpx) * 13); width: auto; margin-bottom: calc(var(--px) * 2); opacity: .6; }
-@media (max-width: 30rem) { .pixel-title { --px: 4px; --lpx: 2px; } }
+/* Divider under the title, one title pixel thick. */
+.pixel-rule { display: flex; height: var(--px); margin-top: calc(var(--px) * 3); color: var(--ink); }
+.pixel-rule-bar { flex: 1; background: currentColor; }
+.pixel-rule-tail { display: block; height: 100%; width: auto; flex: none; }
 header.site nav { display: flex; flex-wrap: wrap; align-items: baseline; gap: 1.25rem; margin-top: 1rem; font-family: var(--head); font-size: 1rem; }
 header.site nav > a { text-decoration: none; }
 header.site nav > a:hover { text-decoration: underline; }

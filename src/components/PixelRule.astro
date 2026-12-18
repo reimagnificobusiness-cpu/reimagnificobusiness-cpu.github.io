@@ -1,0 +1,12 @@
+---
+// A divider one title-pixel thick: a solid line whose right end breaks up into single pixels.
+const TAIL = 'X.X.X..X..X...X....X';
+let d = '';
+for (const m of TAIL.matchAll(/X+/g)) d += `M${m.index} 0h${m[0].length}v1h-${m[0].length}z`;
+---
+<div class="pixel-rule" aria-hidden="true">
+  <span class="pixel-rule-bar"></span>
+  <svg class="pixel-rule-tail" viewBox={`0 0 ${TAIL.length} 1`} shape-rendering="crispEdges">
+    <path d={d} fill="currentColor" />
+  </svg>
+</div>
