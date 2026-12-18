@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Tinted from '../../components/Tinted.astro';
 import PostList from '../../components/PostList.astro';
 import { getPosts } from '../../lib/posts';
 import { CATEGORIES, CATEGORY_IDS } from '../../site';
@@ -12,6 +13,6 @@ const posts = (await getPosts()).filter((p) => p.data.category === category);
 const label = CATEGORIES[category].label;
 ---
 <Base title={label}>
-  <h1>{label}</h1>
+  <h1><Tinted text={label} /></h1>
   <PostList posts={posts} />
 </Base>

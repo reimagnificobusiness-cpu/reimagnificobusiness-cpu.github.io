@@ -3,13 +3,14 @@ import Base from '../layouts/Base.astro';
 import PostList from '../components/PostList.astro';
 import { getPosts } from '../lib/posts';
 import { CATEGORIES, SITE } from '../site';
+import Tinted from '../components/Tinted.astro';
 const posts = await getPosts();
 ---
 <Base>
   <p class="lede">{SITE.description}</p>
   <p class="filters">
     {Object.entries(CATEGORIES).map(([id, c]) => (
-      <a class="cat" style={`--dot:${c.color}`} href={`/category/${id}/`}>{c.label}</a>
+      <a class="cat" style={`--dot:${c.color}`} href={`/category/${id}/`}><Tinted text={c.label} /></a>
     ))}
   </p>
   <PostList posts={posts} />

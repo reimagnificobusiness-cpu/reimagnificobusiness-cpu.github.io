@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Tinted from '../components/Tinted.astro';
 import PostList from '../components/PostList.astro';
 import { getPosts } from '../lib/posts';
 
@@ -8,6 +9,6 @@ const posts = (await getPosts()).filter(
 );
 ---
 <Base title="Movies & Series">
-  <h1>Movies &amp; Series</h1>
+  <h1><Tinted text="Movies & Series" /></h1>
   <PostList posts={posts} />
 </Base>

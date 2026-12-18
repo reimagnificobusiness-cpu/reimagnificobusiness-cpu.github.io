@@ -1,0 +1,13 @@
+---
+import Base from '../../layouts/Base.astro';
+import Tinted from '../../components/Tinted.astro';
+import ReviewList from '../../components/ReviewList.astro';
+import { getPosts } from '../../lib/posts';
+
+// Every post in src/content/blog/games/ is a game review.
+const reviews = (await getPosts()).filter((p) => p.id.startsWith('games/'));
+---
+<Base title="Game reviews" description="All my game reviews, newest first.">
+  <h1><Tinted text="Game reviews" /></h1>
+  <ReviewList reviews={reviews} />
+</Base>

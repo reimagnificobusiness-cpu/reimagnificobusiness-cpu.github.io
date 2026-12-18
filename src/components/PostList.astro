@@ -1,5 +1,6 @@
 ---
 import { CATEGORIES } from '../site';
+import Tinted from './Tinted.astro';
 import { formatDate } from '../lib/posts';
 const { posts } = Astro.props;
 ---
@@ -11,7 +12,7 @@ const { posts } = Astro.props;
       <div>
         <h3><a class="title" href={`/blog/${p.id}/`}>{p.data.title}</a></h3>
         <a class="cat" style={`--dot:${CATEGORIES[p.data.category].color}`} href={`/category/${p.data.category}/`}>
-          {CATEGORIES[p.data.category].label}
+          <Tinted text={CATEGORIES[p.data.category].label} />
         </a>
         {p.data.draft && <span class="muted"> (draft)</span>}
       </div>

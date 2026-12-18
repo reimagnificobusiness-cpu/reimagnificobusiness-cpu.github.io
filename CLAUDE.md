@@ -9,6 +9,7 @@ A personal blog built with Astro and Markdown. Topics: reviews of movies, series
 ## Writing a post
 - Create `src/content/blog/<kebab-case-slug>.md`; the filename becomes the URL.
 - Game reviews go in `src/content/blog/games/`, copied from `_game-review-template.md` there (URL: `/blog/games/<slug>/`). Files starting with `_` are templates and never published.
+- Movie and series reviews go in `src/content/blog/movies-and-series/`, copied from `_movie-series-review-template.md` there; set `category` to `movies` or `series`.
 - Required frontmatter: `title`, `description` (one sentence), `date` (YYYY-MM-DD), `category`.
 - `category` is one of: movies, series, games, books, writing. Categories live in `src/site.ts`.
 - Optional: `rating` (0 to 10, reviews only) and `draft: true` (hidden from production).
