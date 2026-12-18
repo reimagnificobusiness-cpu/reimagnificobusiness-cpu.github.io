@@ -18,7 +18,8 @@ A personal blog built with Astro and Markdown. Topics: reviews of movies, series
 ## Git rules
 - Make small, focused commits using conventional commits: `feat:` new post or feature, `fix:`, `docs:`, `chore:`.
 - Example: `feat: add review of <title>`.
-- Commit locally only. Never run `git push`. I will review `git log` and push myself.
+- Push only feature branches, never `main`. I review the branch on GitHub and merge it into `main` myself.
+- Put each update on its own branch. Reuse a branch you already created when the new update is on a similar topic.
 - Work on `main` for posts. Use a branch (`feat/<name>`) for design or code changes.
 - Never commit `.env`, `node_modules`, `dist`, or `.astro`.
 - Never set `draft: false` on a post unless I say it is ready to publish.
