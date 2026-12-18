@@ -3,6 +3,7 @@ import '../styles/global.css';
 import { SITE, CATEGORIES } from '../site';
 import Tinted from '../components/Tinted.astro';
 import PixelTitle from '../components/PixelTitle.astro';
+import PixelRule from '../components/PixelRule.astro';
 
 // Header navigation. A link has href; a dropdown has items: [label, href, dot colour or undefined].
 type Item = readonly [string, string, string | undefined];
@@ -46,6 +47,7 @@ const fullTitle = title ? `${title} | ${SITE.title}` : SITE.title;
     <div class="wrap">
       <header class="site">
         <a class="site-title" href="/"><PixelTitle text={SITE.title} /></a>
+        <PixelRule />
         <nav>
           {NAV.map((n) => n.items ? (
             <div class="menu">

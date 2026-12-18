@@ -1,0 +1,13 @@
+---
+// A thin divider whose right end breaks up into single pixels. The tail's pixels keep the title's
+// pixel width (--px) while the line itself stays thin, so they read as short dashes.
+const TAIL = 'X.X.X..X..X...X....X';
+let d = '';
+for (const m of TAIL.matchAll(/X+/g)) d += `M${m.index} 0h${m[0].length}v1h-${m[0].length}z`;
+---
+<div class="pixel-rule" aria-hidden="true">
+  <span class="pixel-rule-bar"></span>
+  <svg class="pixel-rule-tail" viewBox={`0 0 ${TAIL.length} 1`} preserveAspectRatio="none" shape-rendering="crispEdges" style={`--cols:${TAIL.length}`}>
+    <path d={d} fill="currentColor" />
+  </svg>
+</div>
