@@ -4,24 +4,23 @@ import { SITE, CATEGORIES } from '../site';
 
 // Header navigation. A link has href; a dropdown has items: [label, href, dot colour or undefined].
 type Item = readonly [string, string, string | undefined];
-const cat = (id: keyof typeof CATEGORIES, label = CATEGORIES[id].label): Item =>
-  [label, `/category/${id}/`, CATEGORIES[id].color];
+const cat = (id: keyof typeof CATEGORIES): Item => [CATEGORIES[id].label, `/category/${id}/`, CATEGORIES[id].color];
 const NAV: { label: string; href?: string; id?: string; items?: Item[] }[] = [
   {
     id: 'menu-all',
     label: 'All Posts',
-    items: [['All posts', '/', undefined], ...(Object.keys(CATEGORIES) as (keyof typeof CATEGORIES)[]).map((id) => cat(id))],
+    items: [['All posts', '/', undefined], ...(Object.keys(CATEGORIES) as (keyof typeof CATEGORIES)[]).map(cat)],
   },
   { label: 'About', href: '/about/' },
   {
     id: 'menu-screen',
     label: 'Movies & Series',
-    items: [['All movies & series', '/movies-and-series/', undefined], cat('movies'), cat('series')],
+    items: [['Reviews', '/movies-and-series/reviews/', undefined], ['All movies & series posts', '/movies-and-series/', undefined]],
   },
   {
     id: 'menu-games',
     label: 'Games',
-    items: [['Reviews', '/games/reviews/', undefined], cat('games', 'All games posts')],
+    items: [['Reviews', '/games/reviews/', undefined], ['All games posts', '/category/games/', undefined]],
   },
 ];
 const { title, description = SITE.description } = Astro.props;

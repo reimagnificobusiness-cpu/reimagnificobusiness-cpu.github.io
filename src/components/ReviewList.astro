@@ -1,0 +1,22 @@
+---
+// One clickable line per review: name, rating (if set), date.
+import { formatDate } from '../lib/posts';
+const { reviews } = Astro.props;
+// "Review: Castle Crashers" -> "Castle Crashers"; the page title already says these are reviews.
+const name = (title: string) => title.replace(/^Review:\s*/i, '');
+---
+{reviews.length === 0 ? (
+  <p class="muted">No reviews yet.</p>
+) : (
+  <ul class="oneliners">
+    {reviews.map((r) => (
+      <li>
+        <a href={`/blog/${r.id}/`}>
+          <span class="name">{name(r.data.title)}{r.data.draft && <span class="muted"> (draft)</span>}</span>
+          {r.data.rating !== undefined && <span class="score">{r.data.rating}/10</span>}
+          <time datetime={r.data.date.toISOString()}>{formatDate(r.data.date)}</time>
+        </a>
+      </li>
+    ))}
+  </ul>
+)}

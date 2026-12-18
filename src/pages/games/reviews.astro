@@ -1,27 +1,12 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { getPosts, formatDate } from '../../lib/posts';
+import ReviewList from '../../components/ReviewList.astro';
+import { getPosts } from '../../lib/posts';
 
 // Every post in src/content/blog/games/ is a game review.
 const reviews = (await getPosts()).filter((p) => p.id.startsWith('games/'));
-// "Review: Castle Crashers" -> "Castle Crashers"; the page title already says these are reviews.
-const name = (title: string) => title.replace(/^Review:\s*/i, '');
 ---
 <Base title="Game reviews" description="All my game reviews, newest first.">
   <h1>Game reviews</h1>
-  {reviews.length === 0 ? (
-    <p class="muted">No reviews yet.</p>
-  ) : (
-    <ul class="oneliners">
-      {reviews.map((r) => (
-        <li>
-          <a href={`/blog/${r.id}/`}>
-            <span class="name">{name(r.data.title)}{r.data.draft && <span class="muted"> (draft)</span>}</span>
-            {r.data.rating !== undefined && <span class="score">{r.data.rating}/10</span>}
-            <time datetime={r.data.date.toISOString()}>{formatDate(r.data.date)}</time>
-          </a>
-        </li>
-      ))}
-    </ul>
-  )}
+  <ReviewList reviews={reviews} />
 </Base>

@@ -24,3 +24,7 @@ Add a file to `src/content/blog/`, commit, push. See `CLAUDE.md` for the post fo
 2. Rename it after the game, e.g. `hollow-knight.md` (no leading `_`).
 3. Fill in the fields and answer the questions. The `<!-- -->` notes never appear on the site.
 4. Preview with `npm run dev`. Set `draft: false` when it is ready to go live.
+
+### Movie and series reviews
+Same steps, using `src/content/blog/movies-and-series/_movie-series-review-template.md`.
+Set `category` to `movies` or `series`.
