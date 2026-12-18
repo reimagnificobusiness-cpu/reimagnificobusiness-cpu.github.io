@@ -20,6 +20,7 @@ A personal blog built with Astro and Markdown. Topics: reviews of movies, series
 - Make small, focused commits using conventional commits: `feat:` new post or feature, `fix:`, `docs:`, `chore:`.
 - Example: `feat: add review of <title>`.
 - Push only feature branches, never `main`. I review the branch on GitHub and merge it into `main` myself.
+- After every push, open a pull request into `main` with `gh pr create` (or check the branch's existing open PR picks up the new commits). Never merge PRs; I review and merge them.
 - Put each update on its own branch. Reuse a branch you already created when the new update is on a similar topic.
 - Work on `main` for posts. Use a branch (`feat/<name>`) for design or code changes.
 - Never commit `.env`, `node_modules`, `dist`, or `.astro`.
