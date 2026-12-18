@@ -1,0 +1,44 @@
+---
+// The site title drawn as pixel art: every letter sits on the same grid of square pixels,
+// one pixel thick, followed by a small pixel flower. It uses the text colour (currentColor).
+// Rows 0-6 are letter height; rows 7-8 are for descenders (like the tail of "g").
+// To add a letter, draw it below with X for a filled pixel and . for an empty one.
+const GLYPHS: Record<string, string[]> = {
+  M: ['X...X', 'XX.XX', 'X.X.X', 'X...X', 'X...X', 'X...X', 'X...X'],
+  a: ['.....', '.....', '.XXX.', '....X', '.XXXX', 'X...X', '.XXXX'],
+  c: ['.....', '.....', '.XXXX', 'X....', 'X....', 'X....', '.XXXX'],
+  f: ['..XX', '.X..', 'XXXX', '.X..', '.X..', '.X..', '.X..'],
+  g: ['.....', '.....', '.XXXX', 'X...X', 'X...X', 'X...X', '.XXXX', '....X', 'XXXX.'],
+  i: ['X', '.', 'X', 'X', 'X', 'X', 'X'],
+  n: ['.....', '.....', 'XXXX.', 'X...X', 'X...X', 'X...X', 'X...X'],
+  o: ['.....', '.....', '.XXX.', 'X...X', 'X...X', 'X...X', '.XXX.'],
+};
+const FLOWER = ['.XX.XX.', 'X..X..X', '.X.X.X.', 'X..X..X', '.XX.XX.', '...X...', '...X.X.', '...XX..', '...X...'];
+
+const { text } = Astro.props as { text: string };
+const ROWS = 9;
+const drawable = [...text].every((ch) => GLYPHS[ch]);
+
+// Turn each run of filled pixels into one rectangle in a single path, so no seams appear.
+let path = '';
+let x = 0;
+const draw = (rows: string[]) => {
+  rows.forEach((row, y) => {
+    for (const m of row.matchAll(/X+/g)) path += `M${x + m.index!} ${y}h${m[0].length}v1h-${m[0].length}z`;
+  });
+  x += rows[0].length + 1; // one empty column between letters
+};
+if (drawable) {
+  [...text].forEach((ch) => draw(GLYPHS[ch]));
+  x += 1; // a little extra room before the flower
+  draw(FLOWER);
+}
+const width = x - 1;
+---
+{drawable ? (
+  <svg class="pixel-title" viewBox={`0 0 ${width} ${ROWS}`} role="img" aria-label={text} shape-rendering="crispEdges">
+    <path d={path} fill="currentColor" />
+  </svg>
+) : (
+  text
+)}
