@@ -1,6 +1,22 @@
 ---
 import '../styles/global.css';
-import { SITE } from '../site';
+import { SITE, CATEGORIES } from '../site';
+
+// Header dropdowns. Each item: [label, href, dot colour or undefined].
+const cat = (id: keyof typeof CATEGORIES) =>
+  [CATEGORIES[id].label, `/category/${id}/`, CATEGORIES[id].color] as const;
+const MENUS = [
+  {
+    id: 'menu-all',
+    label: 'All Posts',
+    items: [['All posts', '/', undefined] as const, ...(Object.keys(CATEGORIES) as (keyof typeof CATEGORIES)[]).map(cat)],
+  },
+  {
+    id: 'menu-screen',
+    label: 'Movies & Series',
+    items: [['All movies & series', '/movies-and-series/', undefined] as const, cat('movies'), cat('series')],
+  },
+];
 const { title, description = SITE.description } = Astro.props;
 const fullTitle = title ? `${title} | ${SITE.title}` : SITE.title;
 ---
@@ -21,14 +37,51 @@ const fullTitle = title ? `${title} | ${SITE.title}` : SITE.title;
       <header class="site">
         <a class="site-title" href="/">{SITE.title}</a>
         <nav>
-          <a href="/">All Posts</a>
+          <div class="menu">
+            <button class="menu-btn" type="button" aria-expanded="false" aria-controls={MENUS[0].id}>{MENUS[0].label}</button>
+            <ul class="menu-panel" id={MENUS[0].id}>
+              {MENUS[0].items.map(([label, href, color]) => (
+                <li><a class:list={{ cat: color }} style={color && `--dot:${color}`} href={href}>{label}</a></li>
+              ))}
+            </ul>
+          </div>
           <a href="/about/">About</a>
-          <a href="/movies-and-series/">Movies &amp; Series</a>
+          <div class="menu">
+            <button class="menu-btn" type="button" aria-expanded="false" aria-controls={MENUS[1].id}>{MENUS[1].label}</button>
+            <ul class="menu-panel" id={MENUS[1].id}>
+              {MENUS[1].items.map(([label, href, color]) => (
+                <li><a class:list={{ cat: color }} style={color && `--dot:${color}`} href={href}>{label}</a></li>
+              ))}
+            </ul>
+          </div>
           <a href="/category/games/">Games</a>
         </nav>
       </header>
       <main><slot /></main>
       <footer class="site">© {new Date().getFullYear()} {SITE.author}</footer>
     </div>
+    <script>
+      // Header dropdowns: click to open, click elsewhere or press Escape to close.
+      const menus = [...document.querySelectorAll<HTMLElement>('header.site .menu')];
+      const setOpen = (menu: HTMLElement, open: boolean) => {
+        menu.toggleAttribute('data-open', open);
+        menu.querySelector('.menu-btn')!.setAttribute('aria-expanded', String(open));
+      };
+      for (const menu of menus) {
+        menu.querySelector('.menu-btn')!.addEventListener('click', () => {
+          const open = !menu.hasAttribute('data-open');
+          menus.forEach((m) => setOpen(m, false));
+          setOpen(menu, open);
+        });
+      }
+      document.addEventListener('click', (e) => {
+        menus.forEach((m) => !m.contains(e.target as Node) && setOpen(m, false));
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return;
+        const open = menus.find((m) => m.hasAttribute('data-open'));
+        if (open) { setOpen(open, false); open.querySelector<HTMLElement>('.menu-btn')!.focus(); }
+      });
+    </script>
   </body>
 </html>
