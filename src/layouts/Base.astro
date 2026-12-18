@@ -1,10 +1,13 @@
 ---
 import '../styles/global.css';
 import { SITE, CATEGORIES } from '../site';
+import Tinted from '../components/Tinted.astro';
 
 // Header navigation. A link has href; a dropdown has items: [label, href, dot colour or undefined].
 type Item = readonly [string, string, string | undefined];
 const cat = (id: keyof typeof CATEGORIES): Item => [CATEGORIES[id].label, `/category/${id}/`, CATEGORIES[id].color];
+const SCREEN_DOT = `linear-gradient(90deg, ${CATEGORIES.movies.color} 50%, ${CATEGORIES.series.color} 50%)`;
+const GAMES_DOT = CATEGORIES.games.color;
 const NAV: { label: string; href?: string; id?: string; items?: Item[] }[] = [
   {
     id: 'menu-all',
@@ -15,12 +18,12 @@ const NAV: { label: string; href?: string; id?: string; items?: Item[] }[] = [
   {
     id: 'menu-screen',
     label: 'Movies & Series',
-    items: [['Reviews', '/movies-and-series/reviews/', undefined], ['All movies & series posts', '/movies-and-series/', undefined]],
+    items: [['Reviews', '/movies-and-series/reviews/', SCREEN_DOT], ['All movies & series posts', '/movies-and-series/', SCREEN_DOT]],
   },
   {
     id: 'menu-games',
     label: 'Games',
-    items: [['Reviews', '/games/reviews/', undefined], ['All games posts', '/category/games/', undefined]],
+    items: [['Reviews', '/games/reviews/', GAMES_DOT], ['All games posts', '/category/games/', GAMES_DOT]],
   },
 ];
 const { title, description = SITE.description } = Astro.props;
@@ -45,10 +48,10 @@ const fullTitle = title ? `${title} | ${SITE.title}` : SITE.title;
         <nav>
           {NAV.map((n) => n.items ? (
             <div class="menu">
-              <button class="menu-btn" type="button" aria-expanded="false" aria-controls={n.id}>{n.label}</button>
+              <button class="menu-btn" type="button" aria-expanded="false" aria-controls={n.id}><Tinted text={n.label} /></button>
               <ul class="menu-panel" id={n.id}>
                 {n.items.map(([label, href, color]) => (
-                  <li><a class:list={{ cat: color }} style={color && `--dot:${color}`} href={href}>{label}</a></li>
+                  <li><a class:list={{ cat: color }} style={color && `--dot:${color}`} href={href}><Tinted text={label} /></a></li>
                 ))}
               </ul>
             </div>

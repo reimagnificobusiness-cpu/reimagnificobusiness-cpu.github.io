@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import { render } from 'astro:content';
 import { getPosts, formatDate } from '../../lib/posts';
 import { CATEGORIES } from '../../site';
+import Tinted from '../../components/Tinted.astro';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
@@ -17,7 +18,7 @@ const { title, description, date, category, rating } = post.data;
     <h1>{title}</h1>
     <p class="meta">
       <time datetime={date.toISOString()}>{formatDate(date)}</time>
-      <a class="cat" style={`--dot:${CATEGORIES[category].color}`} href={`/category/${category}/`}>{CATEGORIES[category].label}</a>
+      <a class="cat" style={`--dot:${CATEGORIES[category].color}`} href={`/category/${category}/`}><Tinted text={CATEGORIES[category].label} /></a>
       {rating !== undefined && <span>Rating: {rating}/10</span>}
     </p>
     <div class="prose"><Content /></div>

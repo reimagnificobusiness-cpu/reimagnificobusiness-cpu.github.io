@@ -1,0 +1,13 @@
+---
+// Renders text with the words Movie(s), Series and Game(s) in their category colour.
+import { CATEGORIES } from '../site';
+const { text } = Astro.props as { text: string };
+const WORDS: Record<string, keyof typeof CATEGORIES> = {
+  movie: 'movies', movies: 'movies', series: 'series', game: 'games', games: 'games',
+};
+const parts = text.split(/\b(movies?|series|games?)\b/i);
+---
+<span>{parts.map((p) => {
+  const id = WORDS[p.toLowerCase()];
+  return id ? <span class="tint" style={`--c:${CATEGORIES[id].color}`}>{p}</span> : p;
+})}</span>
