@@ -24,10 +24,10 @@ header.site { --px: 5px; --lpx: 2px; padding: 3rem 0 1.5rem; }
 .pixel-title { display: flex; align-items: flex-end; gap: calc(var(--px) * 2); }
 .pixel-letters { display: block; height: calc(var(--px) * 9); width: auto; }
 .pixel-lotus { display: block; height: calc(var(--lpx) * 13); width: auto; margin-bottom: calc(var(--px) * 2); opacity: .6; }
-/* Divider under the title, one title pixel thick. */
-.pixel-rule { display: flex; height: var(--px); margin-top: calc(var(--px) * 3); color: var(--ink); }
+/* Thin divider under the title. Its tail keeps the title's pixel width. */
+.pixel-rule { display: flex; height: 2px; margin-top: calc(var(--px) * 3); color: var(--ink); }
 .pixel-rule-bar { flex: 1; background: currentColor; }
-.pixel-rule-tail { display: block; height: 100%; width: auto; flex: none; }
+.pixel-rule-tail { display: block; height: 100%; width: calc(var(--px) * var(--cols)); flex: none; }
 header.site nav { display: flex; flex-wrap: wrap; align-items: baseline; gap: 1.25rem; margin-top: 1rem; font-family: var(--head); font-size: 1rem; }
 header.site nav > a { text-decoration: none; }
 header.site nav > a:hover { text-decoration: underline; }
