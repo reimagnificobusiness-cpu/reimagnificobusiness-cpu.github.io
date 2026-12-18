@@ -3,7 +3,8 @@ import { glob } from 'astro/loaders';
 import { CATEGORY_IDS } from './site';
 
 const blog = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/blog' }),
+  // Posts can live in subfolders (e.g. games/). Files starting with _ are templates, never posts.
+  loader: glob({ pattern: ['**/*.md', '!**/_*.md'], base: './src/content/blog' }),
   schema: z.object({
     title: z.string(),
     description: z.string(),

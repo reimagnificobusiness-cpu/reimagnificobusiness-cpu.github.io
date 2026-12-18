@@ -18,3 +18,9 @@ Using Cloudflare Pages or Netlify instead? Delete `.github/workflows/deploy.yml`
 
 ## Publishing
 Add a file to `src/content/blog/`, commit, push. See `CLAUDE.md` for the post format.
+
+### Game reviews
+1. Copy `src/content/blog/games/_game-review-template.md` into the same folder.
+2. Rename it after the game, e.g. `hollow-knight.md` (no leading `_`).
+3. Fill in the fields and answer the questions. The `<!-- -->` notes never appear on the site.
+4. Preview with `npm run dev`. Set `draft: false` when it is ready to go live.
