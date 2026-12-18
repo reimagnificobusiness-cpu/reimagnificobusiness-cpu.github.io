@@ -1,6 +1,6 @@
 ---
 // The site title drawn as pixel art: every letter sits on the same grid of square pixels,
-// one pixel thick, followed by a small pixel flower. It uses the text colour (currentColor).
+// one pixel thick, followed by a pixel lotus. Both use the text colour (currentColor).
 // Rows 0-6 are letter height; rows 7-8 are for descenders (like the tail of "g").
 // To add a letter, draw it below with X for a filled pixel and . for an empty one.
 const GLYPHS: Record<string, string[]> = {
@@ -13,15 +13,22 @@ const GLYPHS: Record<string, string[]> = {
   n: ['.....', '.....', 'XXXX.', 'X...X', 'X...X', 'X...X', 'X...X'],
   o: ['.....', '.....', '.XXX.', 'X...X', 'X...X', 'X...X', '.XXX.'],
 };
-// Lotus: an outlined centre petal, with each side petal drawn as one curved line.
-const FLOWER = [
-  '......X......',
-  '.....X.X.....',
-  'X...X...X...X',
-  '.X..X...X..X.',
-  '..X.X...X.X..',
-  '...XX...XX...',
-  '....XXXXX....',
+// Lotus, drawn on its own finer grid (smaller pixels than the letters) so it can hold more detail:
+// a rounded centre petal, two inner petals curling outwards and two low outer petals on a base.
+const LOTUS = [
+  '............X............',
+  '...........X.X...........',
+  '.....X....X...X....X.....',
+  '....X.X...X...X...X.X....',
+  '....X..X.X.....X.X..X....',
+  '....X...XX.....XX...X....',
+  '....X....X.....X....X....',
+  'XX...X...X.....X...X...XX',
+  'X.XX.X....X...X....X.XX.X',
+  '.X....X...X...X...X....X.',
+  '..X....X...X.X...X....X..',
+  '...XX...XXXXXXXXX...XX...',
+  '.....XXXXXXXXXXXXXXX.....',
 ];
 
 const { text } = Astro.props as { text: string };
@@ -29,25 +36,29 @@ const ROWS = 9;
 const drawable = [...text].every((ch) => GLYPHS[ch]);
 
 // Turn each run of filled pixels into one rectangle in a single path, so no seams appear.
-let path = '';
-let x = 0;
-const draw = (rows: string[]) => {
-  rows.forEach((row, y) => {
-    for (const m of row.matchAll(/X+/g)) path += `M${x + m.index!} ${y}h${m[0].length}v1h-${m[0].length}z`;
-  });
-  x += rows[0].length + 1; // one empty column between letters
+const toPath = (glyphs: string[][]) => {
+  let d = '';
+  let x = 0;
+  for (const rows of glyphs) {
+    rows.forEach((row, y) => {
+      for (const m of row.matchAll(/X+/g)) d += `M${x + m.index!} ${y}h${m[0].length}v1h-${m[0].length}z`;
+    });
+    x += rows[0].length + 1; // one empty column between letters
+  }
+  return { d, width: x - 1 };
 };
-if (drawable) {
-  [...text].forEach((ch) => draw(GLYPHS[ch]));
-  x += 1; // a little extra room before the flower
-  draw(FLOWER);
-}
-const width = x - 1;
+const letters = drawable ? toPath([...text].map((ch) => GLYPHS[ch])) : null;
+const lotus = toPath([LOTUS]);
 ---
-{drawable ? (
-  <svg class="pixel-title" viewBox={`0 0 ${width} ${ROWS}`} role="img" aria-label={text} shape-rendering="crispEdges">
-    <path d={path} fill="currentColor" />
-  </svg>
+{letters ? (
+  <span class="pixel-title" role="img" aria-label={text}>
+    <svg class="pixel-letters" viewBox={`0 0 ${letters.width} ${ROWS}`} shape-rendering="crispEdges" aria-hidden="true">
+      <path d={letters.d} fill="currentColor" />
+    </svg>
+    <svg class="pixel-lotus" viewBox={`0 0 ${lotus.width} ${LOTUS.length}`} shape-rendering="crispEdges" aria-hidden="true">
+      <path d={lotus.d} fill="currentColor" />
+    </svg>
+  </span>
 ) : (
   text
 )}
